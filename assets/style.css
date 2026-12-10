@@ -2,10 +2,44 @@
   --teal:#00818A;--teal2:#005F65;--teal3:#00A3AD;--teal4:#003d42;
   --gold:#9C8149;--gold2:#B89A5A;--gold3:#D4B675;
   --black:#080c0c;--black2:#0d1414;--black3:#131e1e;--black4:#1a2626;
+  --line-gold:rgba(212,182,117,.22);
+  --font-head:'Playfair Display',Georgia,serif;
+  --font-body:'Jost','Segoe UI',Arial,sans-serif;
+  --font-script:'Cormorant Garamond',Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-html{overflow-x:hidden;}body{font-family:'Segoe UI',Arial,sans-serif;background:var(--black);color:#fff;font-size:16px;}
+html{overflow-x:hidden;}body{font-family:var(--font-body);background:var(--black);color:#fff;font-size:16px;}
 a{color:inherit;text-decoration:none;}
+
+/* ---------- TYPE REFRESH (Dec 2026 redesign) ----------
+   Headline / display numerals use the serif display face; everything
+   else (body copy, nav, labels, buttons) stays on the humanist sans so
+   the page keeps reading cleanly at small sizes. */
+h1,h2,h3,.section-title,.page-hero-content h1,.hero-logo-text,
+.ticket-price,.spon-price,.cd-num,.stat-num,#sched strong,.hcd-block .cd-num{
+  font-family:var(--font-head);
+}
+.script,.hero-script{font-family:var(--font-script);font-style:italic;font-weight:500;}
+.section-title,.page-hero-content h1{letter-spacing:-.3px;}
+.nav-logo-text{font-family:var(--font-head);}
+
+/* subtle warm glow accents, echoed from the page-hero / hero treatment */
+.page-hero,.hero{position:relative;}
+.page-hero::before,.hero::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background:
+    radial-gradient(circle at 10% 15%,rgba(212,182,117,.16) 0%,rgba(212,182,117,0) 32%),
+    radial-gradient(circle at 92% 20%,rgba(0,163,173,.16) 0%,rgba(0,163,173,0) 30%),
+    radial-gradient(circle at 75% 85%,rgba(212,182,117,.12) 0%,rgba(212,182,117,0) 28%);
+}
+.page-hero-content,.hero-content,.hero-eyebrow,.hero-logo-wrap,.hero-tagline,.hero-date,.hero-btns{position:relative;z-index:1;}
+.page-hero{border-bottom:1px solid var(--line-gold);}
+
+/* simple two-item description list used for "Target Audience" style content */
+.audience-list{list-style:none;margin-top:28px;display:flex;flex-direction:column;}
+.audience-list li{padding:16px 0;border-bottom:1px solid rgba(0,129,138,.12);font-size:16px;color:#cfe4e4;line-height:1.7;}
+.audience-list li:last-child{border-bottom:none;}
+.audience-list strong{font-family:var(--font-head);color:#fff;font-weight:700;display:block;font-size:17px;margin-bottom:3px;}
 .skip-link{position:absolute;top:-100px;left:0;background:var(--teal3);color:#000;padding:10px 20px;font-weight:700;font-size:14px;z-index:9999;border-radius:0 0 6px 0;transition:top .2s;}
 .skip-link:focus{top:0;}
 a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #00C4D0;outline-offset:4px;border-radius:2px;box-shadow:0 0 0 6px rgba(0,196,208,.25);}
@@ -54,7 +88,7 @@ nav{position:relative;top:auto;z-index:1000;background:rgba(8,12,12,.97);backdro
 .hero-date{color:var(--gold2);font-size:18px;font-weight:700;letter-spacing:1px;margin-bottom:28px;}
 .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 .btn-gold{background:var(--gold2);color:#000;padding:13px 26px;border-radius:4px;font-weight:900;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:all .2s;display:inline-block;border:none;cursor:pointer;}
-.btn-gold:hover{background:var(--gold3);transform:translateY(-2px);}
+.btn-gold:hover{background:var(--gold3);transform:translateY(-2px);box-shadow:0 6px 22px rgba(212,182,117,.35);}
 .btn-outline{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.4);color:#fff;padding:12px 26px;border-radius:4px;font-weight:700;font-size:12px;text-transform:uppercase;transition:all .2s;display:inline-block;cursor:pointer;}
 .btn-outline:hover{background:rgba(255,255,255,.2);border-color:var(--teal3);}
 
