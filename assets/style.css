@@ -12,15 +12,18 @@ html{overflow-x:hidden;}body{font-family:var(--font-body);background:var(--black
 a{color:inherit;text-decoration:none;}
 
 /* ---------- TYPE REFRESH (Dec 2026 redesign) ----------
-   Headline / display numerals use the serif display face; everything
-   else (body copy, nav, labels, buttons) stays on the humanist sans so
-   the page keeps reading cleanly at small sizes. */
+   Headline / display numerals use the serif display face, at a Bold (700)
+   weight rather than Black (900) — the Black cut reads much heavier on a
+   serif than it did on the old system sans, so the lighter weight keeps
+   headlines feeling refined instead of oversized. Small uppercase labels
+   that happen to use an h3 tag stay on the humanist sans (see the
+   .why-card h3 / .footer-brand h3 overrides below) since a display serif
+   doesn't read cleanly at tiny sizes. */
 h1,h2,h3,.section-title,.page-hero-content h1,.hero-logo-text,
 .ticket-price,.spon-price,.cd-num,.stat-num,#sched strong,.hcd-block .cd-num{
   font-family:var(--font-head);
 }
 .script,.hero-script{font-family:var(--font-script);font-style:italic;font-weight:500;}
-.section-title,.page-hero-content h1{letter-spacing:-.3px;}
 .nav-logo-text{font-family:var(--font-head);}
 
 /* subtle warm glow accents, echoed from the page-hero / hero treatment */
@@ -95,7 +98,7 @@ nav{position:relative;top:auto;z-index:1000;background:rgba(8,12,12,.97);backdro
 /* STATS BAR */
 .stats-bar{background:linear-gradient(90deg,var(--teal2),var(--teal));padding:28px 48px;display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:20px;}
 .stat-item{text-align:center;}
-.stat-num{font-size:36px;font-weight:900;color:#fff;line-height:1;}
+.stat-num{font-size:36px;font-weight:700;color:#fff;line-height:1;}
 .stat-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-top:3px;font-weight:700;}
 
 /* COUNTDOWN */
@@ -106,7 +109,7 @@ nav{position:relative;top:auto;z-index:1000;background:rgba(8,12,12,.97);backdro
 .cd-grid{display:flex;justify-content:center;gap:0;max-width:520px;margin:0 auto 36px;}
 .cd-block{flex:1;border:1px solid rgba(0,129,138,.2);padding:28px 16px;background:var(--black3);position:relative;}
 .cd-block:not(:last-child):after{content:'';}
-.cd-num{font-size:clamp(42px,5vw,68px);font-weight:900;color:var(--teal3);line-height:1;}
+.cd-num{font-size:clamp(42px,5vw,68px);font-weight:700;color:var(--teal3);line-height:1;}
 .cd-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9acaca;margin-top:6px;font-weight:700;}
 .cd-date{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:8px;font-weight:700;}
 .cd-sub{font-size:14px;color:#9acaca;margin-bottom:24px;}
@@ -121,7 +124,7 @@ section{padding:70px 0;}
 .section-label{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
 .section-label-line{width:28px;height:2px;background:var(--teal3);}
 .section-label span{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--teal3);font-weight:700;}
-.section-title{font-size:clamp(28px,3.5vw,42px);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-1px;margin-bottom:14px;}
+.section-title{font-size:clamp(28px,3.5vw,42px);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.2px;margin-bottom:14px;}
 .section-sub{font-size:16px;color:#9acaca;max-width:100%;line-height:1.7;}
 
 /* WHY ATTEND */
@@ -129,7 +132,7 @@ section{padding:70px 0;}
 .why-card{background:rgba(0,129,138,.1);padding:32px;border-top:3px solid transparent;transition:all .2s;}
 .why-card:hover{border-top-color:var(--teal3);background:rgba(0,129,138,.22);}
 .why-icon{width:46px;height:46px;background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;}
-.why-card h3{font-size:14px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;}
+.why-card h3{font-family:var(--font-body);font-size:14px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;}
 .why-card p{font-size:15px;color:#9acaca;line-height:1.7;}
 .who-tag{background:var(--black2);border:1px solid rgba(0,129,138,.2);border-radius:4px;padding:7px 14px;font-size:14px;color:#9acaca;transition:all .2s;display:inline-block;margin:4px;}
 .who-tag:hover{border-color:var(--teal3);color:var(--teal3);}
@@ -157,7 +160,7 @@ section{padding:70px 0;}
 
 /* CTA */
 .cta-block{background:var(--teal2);padding:60px 0;text-align:center;}
-.cta-block h2{font-size:clamp(24px,3vw,36px);font-weight:900;text-transform:uppercase;margin-bottom:8px;}
+.cta-block h2{font-size:clamp(24px,3vw,36px);font-weight:700;text-transform:uppercase;margin-bottom:8px;}
 .cta-block p{font-size:15px;color:rgba(255,255,255,.85);margin-bottom:28px;}
 .cta-inner{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 .btn-white{background:#fff;color:var(--teal2);font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:13px 26px;border:none;cursor:pointer;transition:all .2s;border-radius:4px;}
@@ -169,7 +172,7 @@ section{padding:70px 0;}
 .page-hero{background:linear-gradient(135deg,#001a1c,var(--teal4),var(--teal2));padding:64px 32px 48px;text-align:center;position:relative;overflow:hidden;}
 .page-hero:after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.4);}
 .page-hero-content{position:relative;z-index:1;}
-.page-hero-content h1{font-size:clamp(32px,4vw,56px);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-1px;margin-bottom:10px;}
+.page-hero-content h1{font-size:clamp(32px,4vw,56px);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.2px;margin-bottom:10px;}
 .page-hero-content p{font-size:15px;color:rgba(255,255,255,.65);}
 
 /* SCHEDULE */
@@ -204,7 +207,7 @@ section{padding:70px 0;}
 .ticket-card.featured{border-top-color:var(--gold2);}
 .ticket-badge{display:inline-block;background:var(--gold2);color:#000;font-size:9px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;margin-bottom:14px;border-radius:2px;}
 .ticket-type{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9acaca;margin-bottom:10px;font-weight:700;}
-.ticket-price{font-size:52px;font-weight:900;line-height:1;color:#fff;}
+.ticket-price{font-size:52px;font-weight:700;line-height:1;color:#fff;}
 .ticket-price sup{font-size:20px;vertical-align:super;}
 .ticket-note{font-size:12px;color:#9acaca;margin-top:3px;}
 .ticket-div{width:28px;height:2px;background:var(--teal3);margin:20px 0;}
@@ -225,7 +228,7 @@ section{padding:70px 0;}
 .spon-card.sold{border-top-color:#c44;}
 .spon-card.available{border-top-color:var(--teal);}
 .spon-tier-name{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#9acaca;margin-bottom:8px;}
-.spon-price{font-size:30px;font-weight:900;color:#fff;margin-bottom:6px;}
+.spon-price{font-size:30px;font-weight:700;color:#fff;margin-bottom:6px;}
 .spon-status{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:14px;}
 .spon-status.exclusive{background:rgba(200,170,106,.15);color:var(--gold2);}
 .spon-status.sold{background:rgba(204,68,68,.15);color:#f07070;}
@@ -265,7 +268,7 @@ section{padding:70px 0;}
 .modal-overlay.open{display:flex;}
 .modal{background:var(--black2);border:1px solid rgba(0,129,138,.25);border-radius:8px;padding:36px;width:90%;max-width:480px;position:relative;}
 .modal-close{position:absolute;top:14px;right:18px;font-size:22px;cursor:pointer;color:#9acaca;background:none;border:none;}
-.modal h2{font-size:20px;font-weight:900;text-transform:uppercase;margin-bottom:6px;}
+.modal h2{font-size:20px;font-weight:700;text-transform:uppercase;margin-bottom:6px;}
 .modal p{font-size:14px;color:#9acaca;margin-bottom:22px;}
 .form-group{margin-bottom:12px;}
 .form-group label{display:block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#9acaca;margin-bottom:5px;}
@@ -276,12 +279,12 @@ section{padding:70px 0;}
 .form-submit:hover{background:var(--teal3);}
 .form-success{text-align:center;padding:24px 0;display:none;}
 .form-success .check{font-size:44px;margin-bottom:12px;}
-.form-success h3{font-size:18px;font-weight:900;text-transform:uppercase;color:var(--teal3);margin-bottom:8px;}
+.form-success h3{font-size:18px;font-weight:700;text-transform:uppercase;color:var(--teal3);margin-bottom:8px;}
 
 /* FOOTER */
 footer{background:var(--black);border-top:1px solid rgba(0,129,138,.12);padding:52px 0 24px;}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
-.footer-brand h3{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.footer-brand h3{font-family:var(--font-body);font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
 .footer-brand p{font-size:14px;color:#9acaca;line-height:1.7;margin-bottom:8px;}
 .footer-col h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--teal3);margin-bottom:14px;font-weight:700;}
 .footer-col a{display:block;font-size:14px;color:#9acaca;margin-bottom:8px;transition:color .2s;}
@@ -459,7 +462,7 @@ footer{background:var(--black);border-top:1px solid rgba(0,129,138,.12);padding:
 .bio-modal-close{position:absolute;top:12px;right:16px;font-size:22px;cursor:pointer;color:#9acaca;background:none;border:none;}
 .bio-modal img,.bio-modal .bio-av{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top center;border:3px solid rgba(0,129,138,.4);margin:0 auto 16px;display:block;}
 .bio-modal .bio-av{background:var(--black4);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:var(--teal3);}
-.bio-modal h3{font-size:18px;font-weight:900;text-transform:uppercase;margin-bottom:4px;}
+.bio-modal h3{font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:4px;}
 .bio-modal .bio-org{font-size:13px;color:var(--teal3);font-weight:700;margin-bottom:16px;}
 .bio-modal .bio-text{font-size:14px;color:#9acaca;line-height:1.7;text-align:left;}
 .speaker-card{cursor:pointer;}
