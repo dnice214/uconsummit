@@ -3,27 +3,22 @@
   --gold:#9C8149;--gold2:#B89A5A;--gold3:#D4B675;
   --black:#080c0c;--black2:#0d1414;--black3:#131e1e;--black4:#1a2626;
   --line-gold:rgba(212,182,117,.22);
-  --font-head:'Playfair Display',Georgia,serif;
+  --font-head:'Jost','Segoe UI',Arial,sans-serif;
   --font-body:'Jost','Segoe UI',Arial,sans-serif;
-  --font-script:'Cormorant Garamond',Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{overflow-x:hidden;}body{font-family:var(--font-body);background:var(--black);color:#fff;font-size:16px;}
 a{color:inherit;text-decoration:none;}
 
 /* ---------- TYPE REFRESH (Dec 2026 redesign) ----------
-   Headline / display numerals use the serif display face, at a Bold (700)
-   weight rather than Black (900) — the Black cut reads much heavier on a
-   serif than it did on the old system sans, so the lighter weight keeps
-   headlines feeling refined instead of oversized. Small uppercase labels
-   that happen to use an h3 tag stay on the humanist sans (see the
-   .why-card h3 / .footer-brand h3 overrides below) since a display serif
-   doesn't read cleanly at tiny sizes. */
+   Headlines/numerals use the same clean humanist sans as the rest of the
+   page (no separate display serif — that read as too fancy/ornate for the
+   brand) at a Bold (700) weight, so hierarchy comes from size/weight/color
+   rather than a different typeface. */
 h1,h2,h3,.section-title,.page-hero-content h1,.hero-logo-text,
 .ticket-price,.spon-price,.cd-num,.stat-num,#sched strong,.hcd-block .cd-num{
   font-family:var(--font-head);
 }
-.script,.hero-script{font-family:var(--font-script);font-style:italic;font-weight:500;}
 .nav-logo-text{font-family:var(--font-head);}
 
 /* subtle warm glow accents, echoed from the page-hero / hero treatment */
