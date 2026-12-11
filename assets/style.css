@@ -231,7 +231,9 @@ section{padding:70px 0;}
 .spon-card.sold{border-top-color:#c44;}
 .spon-card.available{border-top-color:var(--teal);}
 .spon-tier-name{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#9acaca;margin-bottom:8px;}
-.spon-price{font-size:30px;font-weight:700;color:#fff;margin-bottom:6px;}
+.spon-price{font-size:30px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.25;}
+.spon-price-unit{font-size:13px;font-weight:700;color:#9acaca;text-transform:uppercase;letter-spacing:.5px;}
+.spon-price-alt{font-size:13px;font-weight:500;color:#9acaca;margin-top:4px;}
 .spon-status{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:14px;}
 .spon-status.exclusive{background:rgba(200,170,106,.15);color:var(--gold2);}
 .spon-status.sold{background:rgba(204,68,68,.15);color:#f07070;}
