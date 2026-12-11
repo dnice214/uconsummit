@@ -241,6 +241,8 @@ section{padding:70px 0;}
 .spon-perks li{font-size:13px;color:#9acaca;padding:5px 0;border-bottom:1px solid rgba(0,129,138,.08);display:flex;align-items:flex-start;gap:8px;}
 .spon-perks li:last-child{border:none;}
 .spon-perks li:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal3);flex-shrink:0;margin-top:5px;}
+.spon-card-btn{display:block;text-align:center;background:transparent;border:1.5px solid var(--gold2);color:var(--gold3)!important;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:11px 16px;border-radius:4px;text-decoration:none!important;transition:background .2s,color .2s;}
+.spon-card-btn:hover{background:var(--gold2);color:#000!important;}
 .spon-logos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:14px;border-top:1px solid rgba(0,129,138,.1);margin-top:auto;}
 .spon-logo-img{height:36px;width:auto;max-width:96px;object-fit:contain;background:#fff;padding:4px 7px;border-radius:4px;}
 .spon-logo-text{font-size:12px;color:var(--gold3);font-style:italic;}
