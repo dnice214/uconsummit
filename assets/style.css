@@ -107,6 +107,14 @@ nav{position:relative;top:auto;z-index:1000;background:rgba(8,12,12,.97);backdro
 .cd-num{font-size:clamp(42px,5vw,68px);font-weight:700;color:var(--teal3);line-height:1;}
 .cd-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9acaca;margin-top:6px;font-weight:700;}
 .cd-date{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:8px;font-weight:700;}
+.summit-countdown{display:flex;justify-content:center;align-items:center;gap:6px;max-width:620px;margin:0 auto 40px;flex-wrap:wrap;}
+.cd-unit{flex:1;min-width:76px;background:rgba(0,0,0,.15);border:1px solid rgba(212,182,117,.25);border-radius:6px;padding:16px 10px;}
+.cd-unit-num{font-size:clamp(28px,4vw,44px);font-weight:700;color:#D4B675;line-height:1;font-variant-numeric:tabular-nums;}
+.cd-unit-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#9acaca;margin-top:6px;font-weight:700;}
+.cd-sep{font-size:clamp(22px,3vw,34px);font-weight:700;color:rgba(212,182,117,.4);align-self:flex-start;margin-top:14px;}
+.add-to-cal-btn{display:inline-block;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);font-weight:900;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;padding:14px 30px;border-radius:4px;text-decoration:none;}
+.add-to-cal-btn:hover{border-color:#fff;}
+@media(max-width:600px){.summit-countdown{gap:4px;}.cd-unit{min-width:60px;padding:12px 6px;}.cd-sep{display:none;}}
 .cd-sub{font-size:14px;color:#9acaca;margin-bottom:24px;}
 
 /* IMAGE STRIP */
@@ -461,6 +469,25 @@ footer{background:var(--black);border-top:1px solid rgba(0,129,138,.12);padding:
 .bio-modal .bio-org{font-size:13px;color:var(--teal3);font-weight:700;margin-bottom:16px;}
 .bio-modal .bio-text{font-size:14px;color:#9acaca;line-height:1.7;text-align:left;}
 .speaker-card{cursor:pointer;}
+
+/* PHOTO LIGHTBOX */
+.p-tile{transition:box-shadow .2s;}
+.p-tile::before{content:"";position:absolute;inset:0;background:rgba(0,30,33,0);transition:background .2s;}
+.p-tile:hover::before,.p-tile:focus-visible::before{background:rgba(0,30,33,.3);}
+.p-tile::after{content:"\f00e";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.6);color:#fff;font-size:20px;opacity:0;transition:opacity .2s,transform .2s;}
+.p-tile:hover::after,.p-tile:focus-visible::after{opacity:.9;transform:translate(-50%,-50%) scale(1);}
+.p-tile:focus-visible{outline:2px solid var(--teal3);outline-offset:-2px;}
+.photo-lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:3100;align-items:center;justify-content:center;padding:20px;}
+.photo-lightbox.open{display:flex;}
+.photo-lightbox img{max-width:92vw;max-height:82vh;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.5);}
+.photo-lightbox-close{position:absolute;top:20px;right:24px;font-size:32px;line-height:1;color:#fff;background:none;border:none;cursor:pointer;opacity:.8;}
+.photo-lightbox-close:hover{opacity:1;}
+.photo-lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:none;color:#fff;font-size:18px;width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.photo-lightbox-nav:hover{background:rgba(255,255,255,.22);}
+.photo-lightbox-prev{left:16px;}
+.photo-lightbox-next{right:16px;}
+.photo-lightbox-count{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:13px;letter-spacing:1px;}
+@media(max-width:600px){.photo-lightbox-nav{width:38px;height:38px;font-size:16px;}.photo-lightbox-prev{left:6px;}.photo-lightbox-next{right:6px;}.photo-lightbox-close{top:10px;right:14px;}}
 /* ===== Added when splitting into separate pages (Aug 2026) =====
    Keeps in-page anchor links (e.g. /public-works-summit/#agencies) from
    being hidden underneath the sticky nav + post-event banner when the

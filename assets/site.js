@@ -103,6 +103,69 @@ function copyPost(btn, text){
     setTimeout(function(){ btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
   });
 }
+// PHOTO LIGHTBOX
+var photoLightboxImgs = [];
+var photoLightboxIdx = 0;
+function openPhotoLightbox(el){
+  var tiles = document.querySelectorAll('.p-tile[data-full]');
+  photoLightboxImgs = Array.prototype.map.call(tiles, function(t){ return t.getAttribute('data-full'); });
+  photoLightboxIdx = Array.prototype.indexOf.call(tiles, el);
+  showPhotoLightbox();
+}
+function showPhotoLightbox(){
+  if(!photoLightboxImgs.length) return;
+  document.getElementById('photoLightboxImg').src = photoLightboxImgs[photoLightboxIdx];
+  document.getElementById('photoLightboxCount').textContent = (photoLightboxIdx+1)+' / '+photoLightboxImgs.length;
+  document.getElementById('photoLightbox').classList.add('open');
+}
+function closePhotoLightbox(){
+  var lb = document.getElementById('photoLightbox');
+  if(lb) lb.classList.remove('open');
+}
+function photoLightboxNav(dir){
+  if(!photoLightboxImgs.length) return;
+  photoLightboxIdx = (photoLightboxIdx + dir + photoLightboxImgs.length) % photoLightboxImgs.length;
+  showPhotoLightbox();
+}
+document.addEventListener('keydown', function(e){
+  var lb = document.getElementById('photoLightbox');
+  if(!lb || !lb.classList.contains('open')) return;
+  if(e.key === 'Escape') closePhotoLightbox();
+  if(e.key === 'ArrowLeft') photoLightboxNav(-1);
+  if(e.key === 'ArrowRight') photoLightboxNav(1);
+});
+
+// LIVE COUNTDOWN TO THE SUMMIT
+function startSummitCountdown(){
+  var el = document.getElementById('summitCountdown');
+  if(!el) return;
+  // May 27, 2027, 7:00 AM Pacific Daylight Time
+  var target = new Date('2027-05-27T07:00:00-07:00').getTime();
+  var dayEl = document.getElementById('cdDays'),
+      hrEl = document.getElementById('cdHours'),
+      minEl = document.getElementById('cdMinutes'),
+      secEl = document.getElementById('cdSeconds');
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      el.innerHTML = '<div style="font-size:18px;font-weight:700;color:var(--gold3);">We&rsquo;re underway &mdash; see you at the Hilton Anaheim!</div>';
+      clearInterval(timer);
+      return;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    if(dayEl) dayEl.textContent = d;
+    if(hrEl) hrEl.textContent = String(h).padStart(2,'0');
+    if(minEl) minEl.textContent = String(m).padStart(2,'0');
+    if(secEl) secEl.textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  var timer = setInterval(tick, 1000);
+}
+document.addEventListener('DOMContentLoaded', startSummitCountdown);
+
 function toggleAcc(btn){
   var body=btn.nextElementSibling;
   var isOpen=btn.classList.contains('open');

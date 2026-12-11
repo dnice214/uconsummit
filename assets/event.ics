@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//United Contractors//UCON Public Works Summit 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ucon-pws-2027@uconsummit.org
+DTSTAMP:20261211T000000Z
+DTSTART:20270527T140000Z
+DTEND:20270527T223000Z
+SUMMARY:UCON 2027 Public Works Summit
+DESCRIPTION:California's premier one-day gathering of public works contra
+ ctors\, agencies\, labor\, and industry partners. Details and registrati
+ on at https://uconsummit.org
+LOCATION:Hilton Anaheim\, 777 W. Convention Way\, Anaheim\, CA 92802
+URL:https://uconsummit.org
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

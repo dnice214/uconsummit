@@ -135,6 +135,15 @@
     <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Save the Date</span><div class="section-eyebrow-line"></div></div>
     <h2 style="font-size:clamp(28px,4vw,42px);font-weight:700;text-transform:uppercase;color:#fff;text-align:center;margin:18px 0 14px;letter-spacing:-.2px;line-height:1.1;">Join Us for the<br><span style="color:#D4B675;">2027 Public Works Summit</span></h2>
     <p style="font-size:17px;color:#9acaca;text-align:center;max-width:680px;margin:0 auto 32px;line-height:1.6;">California's contractors, agencies, labor, and industry partners return to the Hilton Anaheim on May 27, 2027 for a full day of connection, insight, and dialogue shaping the future of public works.</p>
+    <div class="summit-countdown" id="summitCountdown">
+      <div class="cd-unit"><div class="cd-unit-num" id="cdDays">&ndash;&ndash;</div><div class="cd-unit-lbl">Days</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-unit-num" id="cdHours">&ndash;&ndash;</div><div class="cd-unit-lbl">Hours</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-unit-num" id="cdMinutes">&ndash;&ndash;</div><div class="cd-unit-lbl">Minutes</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-unit-num" id="cdSeconds">&ndash;&ndash;</div><div class="cd-unit-lbl">Seconds</div></div>
+    </div>
     <div class="cd-grid" style="max-width:760px;flex-wrap:wrap;">
       <div class="cd-block"><div class="cd-num" style="color:#D4B675;font-size:clamp(26px,3vw,38px);">$250 / $350</div><div class="cd-lbl">Member / Non-Member</div></div>
       <div class="cd-block"><div class="cd-num" style="color:#D4B675;font-size:clamp(26px,3vw,38px);">May 6</div><div class="cd-lbl">Sponsorship Deadline</div></div>
@@ -144,6 +153,7 @@
     <div style="text-align:center;margin-top:8px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
       <a href="https://www.unitedcontractors.org/event-registration/2027-public-works-summit-registration" target="_blank" style="display:inline-block;background:#D4B675;color:#003d42;font-weight:900;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;padding:16px 30px;border-radius:4px;text-decoration:none;box-shadow:0 4px 16px rgba(212,182,117,0.25);"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Register Now &#8594;</a>
       <a href="https://www.unitedcontractors.org/event-registration/2027-public-works-summit-sponsorship-registration" target="_blank" style="display:inline-block;background:transparent;color:#D4B675;border:2px solid #D4B675;font-weight:900;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;padding:14px 30px;border-radius:4px;text-decoration:none;"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Become a Sponsor &#8594;</a>
+      <a href="/assets/event.ics" class="add-to-cal-btn" download><i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> Add to Calendar</a>
     </div>
   </div>
 
@@ -256,6 +266,15 @@
     <div class="bio-org" id="bioOrg"></div>
     <p class="bio-text" id="bioText"></p>
   </div>
+</div>
+
+<!-- PHOTO LIGHTBOX -->
+<div class="photo-lightbox" id="photoLightbox" onclick="if(event.target===this)closePhotoLightbox()">
+  <button class="photo-lightbox-close" onclick="closePhotoLightbox()" aria-label="Close">&times;</button>
+  <button class="photo-lightbox-nav photo-lightbox-prev" onclick="photoLightboxNav(-1)" aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <img id="photoLightboxImg" src="" alt="Summit photo">
+  <button class="photo-lightbox-nav photo-lightbox-next" onclick="photoLightboxNav(1)" aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+  <div class="photo-lightbox-count" id="photoLightboxCount"></div>
 </div>
 
 <!-- STICKY MOBILE REGISTER -->
